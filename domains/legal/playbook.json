@@ -1,0 +1,153 @@
+{
+  "playbook_id": "legal_standard_v1",
+  "name": "Standard Legal Playbook",
+  "version": "1.0.0",
+  "description": "Organisation standard positions for key contract clauses. Used for playbook comparison in Layer 4.",
+  "last_updated": "2026-03-01",
+  "clauses": {
+    "limitation_of_liability": {
+      "required": true,
+      "preferred_position": "Liability cap of no less than 12 months fees paid under the contract. Mutual cap applying equally to both parties.",
+      "acceptable_floor": "Minimum 3 months fees. One-sided caps acceptable if in our favour.",
+      "red_lines": ["Uncapped liability", "Liability excluded entirely"],
+      "keywords_favourable": ["24 months", "unlimited on our part", "no cap on customer"],
+      "keywords_unfavourable": ["1 month", "2 months", "no liability", "excluded"],
+      "verdict_if_missing": "MISSING"
+    },
+    "indemnification": {
+      "required": true,
+      "preferred_position": "Mutual indemnification for IP infringement and death/personal injury. No broad indemnification obligations on our part.",
+      "acceptable_floor": "Indemnification limited to wilful misconduct or gross negligence.",
+      "red_lines": ["Broad indemnification for any loss", "Consequential loss indemnification"],
+      "keywords_favourable": ["limited to gross negligence", "wilful misconduct only", "mutual"],
+      "keywords_unfavourable": ["indemnify for any", "all losses", "consequential", "unlimited indemnity"],
+      "verdict_if_missing": "MISSING"
+    },
+    "governing_law": {
+      "required": true,
+      "preferred_position": "England and Wales. Courts of England and Wales have exclusive jurisdiction.",
+      "acceptable_floor": "Any common law jurisdiction. Arbitration in London acceptable.",
+      "red_lines": ["Jurisdiction of counterparty home country if non-common-law", "No governing law"],
+      "keywords_favourable": ["england and wales", "english law", "london arbitration"],
+      "keywords_unfavourable": ["laws of china", "laws of russia", "laws of iran"],
+      "verdict_if_missing": "MISSING"
+    },
+    "confidentiality": {
+      "required": true,
+      "preferred_position": "Mutual confidentiality. 3-year term post-contract. Standard carve-outs for public domain and compelled disclosure.",
+      "acceptable_floor": "1-year post-contract term. Mutual obligations.",
+      "red_lines": ["One-sided confidentiality binding only us", "Perpetual confidentiality with no carve-outs"],
+      "keywords_favourable": ["5 years", "mutual", "both parties"],
+      "keywords_unfavourable": ["one party only", "vendor only", "supplier only", "perpetual with no"],
+      "verdict_if_missing": "MISSING"
+    },
+    "ip_ownership": {
+      "required": true,
+      "preferred_position": "We retain ownership of all pre-existing IP. Joint IP jointly owned or licensed back to us. Work-for-hire IP owned by us.",
+      "acceptable_floor": "License back to use any IP we need to operate the deliverables.",
+      "red_lines": ["All IP transfers to counterparty", "No license back rights", "Counterparty owns our background IP"],
+      "keywords_favourable": ["customer owns", "client retains", "license back to us"],
+      "keywords_unfavourable": ["all ip belongs to vendor", "supplier owns all", "counterparty owns"],
+      "verdint_if_missing": "MISSING"
+    },
+    "termination_for_cause": {
+      "required": true,
+      "preferred_position": "Right to terminate immediately for material breach (after 30-day cure period). Immediate termination for insolvency.",
+      "acceptable_floor": "60-day cure period for non-material breaches.",
+      "red_lines": ["No termination for cause", "Cure period exceeding 90 days"],
+      "keywords_favourable": ["immediate termination", "14 day cure", "30 day cure"],
+      "keywords_unfavourable": ["no right to terminate", "120 day cure", "180 day cure"],
+      "verdint_if_missing": "MISSING"
+    },
+    "termination_for_convenience": {
+      "required": false,
+      "preferred_position": "30-day written notice for termination for convenience. No termination fees.",
+      "acceptable_floor": "90-day notice period. Reasonable wind-down costs only.",
+      "red_lines": ["Termination fees exceeding 3 months fees", "No termination for convenience right for us"],
+      "keywords_favourable": ["30 days notice", "no termination fee", "no penalty"],
+      "keywords_unfavourable": ["termination fee", "12 months notice", "penalty clause"],
+      "verdint_if_missing": "ACCEPTABLE"
+    },
+    "payment_terms": {
+      "required": true,
+      "preferred_position": "30-day payment terms from valid invoice. Right to dispute invoices within 10 days.",
+      "acceptable_floor": "45-day payment terms.",
+      "red_lines": ["Payment in advance", "Less than 14-day payment terms", "No right to dispute"],
+      "keywords_favourable": ["45 days", "60 days", "dispute within 30 days"],
+      "keywords_unfavourable": ["7 days", "payment in advance", "prepayment", "no right to dispute"],
+      "verdint_if_missing": "MISSING"
+    },
+    "dispute_resolution": {
+      "required": true,
+      "preferred_position": "Escalation to senior management, then LCIA arbitration in London. English law.",
+      "acceptable_floor": "Any recognised arbitration body. Mediation before arbitration acceptable.",
+      "red_lines": ["Courts of counterparty jurisdiction only", "No dispute resolution process"],
+      "keywords_favourable": ["lcia", "icc arbitration", "london", "mediation first"],
+      "keywords_unfavourable": ["courts of china", "courts of russia", "no arbitration"],
+      "verdint_if_missing": "MISSING"
+    },
+    "assignment": {
+      "required": true,
+      "preferred_position": "Neither party may assign without consent. Change of control deemed assignment. Consent not to be unreasonably withheld.",
+      "acceptable_floor": "Assignment to affiliates permitted without consent.",
+      "red_lines": ["Counterparty can assign freely without consent", "No assignment restrictions at all"],
+      "keywords_favourable": ["consent required", "not to be unreasonably withheld", "both parties"],
+      "keywords_unfavourable": ["freely assign", "no consent required", "assign at will"],
+      "verdint_if_missing": "MISSING"
+    },
+    "warranties": {
+      "required": true,
+      "preferred_position": "Counterparty warrants: authority to contract, no IP infringement, compliance with laws, services meet specification.",
+      "acceptable_floor": "Authority and no IP infringement warranties as minimum.",
+      "red_lines": ["No warranties given", "Warranties limited to title only"],
+      "keywords_favourable": ["full warranties", "fitness for purpose", "meets specification"],
+      "keywords_unfavourable": ["no warranty", "as is", "without warranty", "title only"],
+      "verdint_if_missing": "MISSING"
+    },
+    "data_protection": {
+      "required": false,
+      "preferred_position": "Full GDPR-compliant DPA. Data processor obligations. No sub-processing without consent. Breach notification within 72 hours.",
+      "acceptable_floor": "GDPR compliance warranted. Breach notification within 72 hours.",
+      "red_lines": ["No data protection terms where personal data is processed", "Unlimited sub-processing"],
+      "keywords_favourable": ["gdpr", "72 hour notification", "no sub-processing without consent"],
+      "keywords_unfavourable": ["no data protection", "unrestricted sub-processing"],
+      "verdint_if_missing": "ACCEPTABLE"
+    },
+    "confidentiality_term": {
+      "required": false,
+      "preferred_position": "3 years post-termination.",
+      "acceptable_floor": "1 year post-termination.",
+      "red_lines": ["Confidentiality expires on termination"],
+      "keywords_favourable": ["5 years", "indefinite", "perpetual"],
+      "keywords_unfavourable": ["expires on termination", "no post-term obligation"],
+      "verdint_if_missing": "ACCEPTABLE"
+    },
+    "auto_renewal": {
+      "required": false,
+      "preferred_position": "No auto-renewal. Explicit renewal required.",
+      "acceptable_floor": "Auto-renewal with 90-day notice to cancel.",
+      "red_lines": ["Auto-renewal with less than 30-day notice window"],
+      "keywords_favourable": ["no auto renewal", "explicit renewal", "written consent to renew"],
+      "keywords_unfavourable": ["auto renews", "automatically renews", "30 day notice to cancel"],
+      "verdint_if_missing": "ACCEPTABLE"
+    },
+    "notice_period": {
+      "required": true,
+      "preferred_position": "Notices in writing. 5 business days for routine notices. Email acceptable with read receipt.",
+      "acceptable_floor": "Written notice required. Reasonable notice period.",
+      "red_lines": ["No notice requirements", "Oral notice sufficient"],
+      "keywords_favourable": ["email acceptable", "5 business days", "written notice"],
+      "keywords_unfavourable": ["oral notice", "no notice required", "immediate effect"],
+      "verdint_if_missing": "MISSING"
+    }
+  },
+  "priority_rules": {
+    "MISSING_required":     1,
+    "UNFAVOURABLE_high":    1,
+    "UNFAVOURABLE_medium":  2,
+    "NON_STANDARD":         2,
+    "MISSING_optional":     3,
+    "ACCEPTABLE":           3,
+    "FAVOURABLE":           3
+  }
+}

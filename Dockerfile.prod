@@ -1,0 +1,76 @@
+# Dockerfile.prod
+# ──────────────────────────────────────────────────────────────
+# Multi-stage production build.
+# Stage 1: builder — installs all Python deps into a venv.
+# Stage 2: runtime — copies only the venv + app code, minimal image.
+#
+# Key production hardening:
+#   - Non-root user (uid 1000)
+#   - No pip in runtime stage
+#   - No dev dependencies
+#   - Health check built in
+#   - Read-only filesystem friendly
+
+# ── Stage 1: Builder ─────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+# Install build deps (needed for psycopg2, cryptography)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create virtualenv
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir prometheus-client==0.21.0
+
+# ── Stage 2: Runtime ─────────────────────────────────────────
+FROM python:3.11-slim AS runtime
+
+# Runtime system deps only
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Non-root user
+RUN groupadd --gid 1000 appuser && \
+    useradd --uid 1000 --gid 1000 --no-create-home appuser
+
+# Copy virtualenv from builder
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+WORKDIR /app
+
+# Copy application code
+COPY --chown=appuser:appuser app/           ./app/
+COPY --chown=appuser:appuser alembic/       ./alembic/
+COPY --chown=appuser:appuser alembic.ini    ./alembic.ini
+COPY --chown=appuser:appuser domains/       ./domains/
+COPY --chown=appuser:appuser entrypoint.sh  ./entrypoint.sh
+
+# Create upload directory with correct ownership
+RUN mkdir -p /app/uploads && chown appuser:appuser /app/uploads
+
+RUN chmod +x entrypoint.sh
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:8000/live || exit 1
+
+ENTRYPOINT ["./entrypoint.sh"]

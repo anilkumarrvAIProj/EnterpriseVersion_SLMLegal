@@ -1,0 +1,151 @@
+# k8s/deployment.yaml
+# Deploys the FastAPI app + Celery worker as separate Deployments.
+# Assumes: postgres-service, redis-service, ollama-service exist in namespace.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neuraldock-api
+  namespace: neuraldock
+  labels:
+    app: neuraldock
+    component: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: neuraldock
+      component: api
+  template:
+    metadata:
+      labels:
+        app: neuraldock
+        component: api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8000"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: api
+          image: neuraldock:latest
+          imagePullPolicy: Always
+          command: ["uvicorn", "app.main:app",
+                    "--host", "0.0.0.0", "--port", "8000",
+                    "--workers", "2"]
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: neuraldock-config
+            - secretRef:
+                name: neuraldock-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 3
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+            - name: domains
+              mountPath: /app/domains
+              readOnly: true
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: neuraldock-uploads-pvc
+        - name: domains
+          configMap:
+            name: neuraldock-domains
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neuraldock-worker
+  namespace: neuraldock
+  labels:
+    app: neuraldock
+    component: worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: neuraldock
+      component: worker
+  template:
+    metadata:
+      labels:
+        app: neuraldock
+        component: worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: worker
+          image: neuraldock:latest
+          imagePullPolicy: Always
+          command: ["celery", "-A", "app.worker.celery_app",
+                    "worker", "--loglevel=info",
+                    "--concurrency=2", "-Q", "default"]
+          envFrom:
+            - configMapRef:
+                name: neuraldock-config
+            - secretRef:
+                name: neuraldock-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "3Gi"
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+            - name: domains
+              mountPath: /app/domains
+              readOnly: true
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: neuraldock-uploads-pvc
+        - name: domains
+          configMap:
+            name: neuraldock-domains
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neuraldock-api-service
+  namespace: neuraldock
+spec:
+  selector:
+    app: neuraldock
+    component: api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP

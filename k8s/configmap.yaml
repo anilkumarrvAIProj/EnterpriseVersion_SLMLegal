@@ -1,0 +1,29 @@
+# k8s/configmap.yaml
+# Non-secret configuration. Secrets go in k8s Secrets (not here).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: neuraldock-config
+  namespace: neuraldock
+data:
+  APP_ENV: "production"
+  DEBUG: "false"
+  APP_VERSION: "1.0.0"
+  POSTGRES_HOST: "postgres-service"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "neuraldock"
+  POSTGRES_USER: "neuraldock"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  OLLAMA_HOST: "http://ollama-service:11434"
+  OLLAMA_DEFAULT_MODEL: "qwen2.5:1.5b"
+  OLLAMA_TIMEOUT_SECONDS: "120"
+  LLM_BACKEND: "ollama"
+  UPLOAD_DIR: "/app/uploads"
+  DOMAINS_DIR: "/app/domains"
+  RATE_LIMIT_ENABLED: "true"
+  RATE_LIMIT_REQUESTS: "60"
+  RATE_LIMIT_WINDOW_SECONDS: "60"
+  METRICS_ENABLED: "true"
+  ALLOWED_EXTENSIONS: "pdf,docx,txt"
+  MAX_UPLOAD_SIZE_MB: "50"

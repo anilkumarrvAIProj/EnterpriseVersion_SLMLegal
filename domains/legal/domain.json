@@ -1,0 +1,398 @@
+{
+  "domain_id": "legal",
+  "name": "Legal Contract Analysis",
+  "version": "1.0.0",
+  "description": "41-clause analysis based on CUAD (Contract Understanding Atticus Dataset)",
+  "default_model": "qwen2.5:1.5b",
+  "categories": {
+    "basics":      "Fundamental contract terms and parties",
+    "liability":   "Liability caps, indemnification, warranties",
+    "ip":          "Intellectual property ownership and licensing",
+    "termination": "Contract termination and renewal",
+    "commercial":  "Payment, pricing, and commercial terms",
+    "restrictions":"Non-compete, exclusivity, and restrictions",
+    "compliance":  "Regulatory, audit, and compliance obligations"
+  },
+  "clauses": [
+    {
+      "id": "document_name",
+      "name": "Document Name",
+      "category": "basics",
+      "risk_weight": 2,
+      "required": false,
+      "description": "The name/title of the contract document",
+      "prompt": "Does this contract have a formal document title or name stated at the top or in the opening paragraph? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "parties",
+      "name": "Parties",
+      "category": "basics",
+      "risk_weight": 4,
+      "required": true,
+      "description": "The contracting parties are clearly identified",
+      "prompt": "Are the contracting parties (company names, legal entities) clearly identified in this contract? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "agreement_date",
+      "name": "Agreement Date",
+      "category": "basics",
+      "risk_weight": 3,
+      "required": true,
+      "description": "The effective date of the agreement",
+      "prompt": "Does this contract state an effective date or agreement date? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "governing_law",
+      "name": "Governing Law",
+      "category": "basics",
+      "risk_weight": 7,
+      "required": true,
+      "description": "The jurisdiction whose law governs the contract",
+      "prompt": "Does this contract specify which jurisdiction's law governs the agreement (e.g. 'governed by the laws of England', 'laws of Delaware')? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "dispute_resolution",
+      "name": "Dispute Resolution",
+      "category": "basics",
+      "risk_weight": 6,
+      "required": true,
+      "description": "How disputes between parties are resolved",
+      "prompt": "Does this contract specify how disputes will be resolved (arbitration, litigation, mediation, specific courts)? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "contract_term",
+      "name": "Contract Term / Duration",
+      "category": "basics",
+      "risk_weight": 6,
+      "required": true,
+      "description": "The duration or term of the contract",
+      "prompt": "Does this contract specify how long it lasts — either a fixed term, expiry date, or conditions under which it remains in force? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "limitation_of_liability",
+      "name": "Limitation of Liability",
+      "category": "liability",
+      "risk_weight": 9,
+      "required": true,
+      "description": "Cap on the maximum liability of either party",
+      "prompt": "Does this contract contain a limitation of liability clause that caps the maximum damages or liability of either party? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "indemnification",
+      "name": "Indemnification",
+      "category": "liability",
+      "risk_weight": 8,
+      "required": true,
+      "description": "Obligation of one party to compensate the other for losses",
+      "prompt": "Does this contract contain an indemnification clause where one party agrees to indemnify or hold harmless the other? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "warranties",
+      "name": "Warranties",
+      "category": "liability",
+      "risk_weight": 7,
+      "required": true,
+      "description": "Representations and warranties made by either party",
+      "prompt": "Does this contract contain warranties or representations made by either party about their capabilities, products, or services? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "disclaimer_of_warranties",
+      "name": "Disclaimer of Warranties",
+      "category": "liability",
+      "risk_weight": 6,
+      "required": false,
+      "description": "Disclaimer of implied or express warranties",
+      "prompt": "Does this contract contain a disclaimer of warranties (e.g. 'provided as is', 'no implied warranties')? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "consequential_damages",
+      "name": "Consequential Damages Waiver",
+      "category": "liability",
+      "risk_weight": 8,
+      "required": false,
+      "description": "Waiver of consequential, indirect, or punitive damages",
+      "prompt": "Does this contract waive or exclude consequential, indirect, special, incidental or punitive damages? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "category": "liability",
+      "risk_weight": 5,
+      "required": false,
+      "description": "Insurance requirements for either party",
+      "prompt": "Does this contract require either party to maintain specific insurance coverage? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "ip_ownership",
+      "name": "IP Ownership / Assignment",
+      "category": "ip",
+      "risk_weight": 9,
+      "required": true,
+      "description": "Who owns intellectual property created under the contract",
+      "prompt": "Does this contract address ownership of intellectual property, including who owns IP created during the engagement or work product? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "license_grant",
+      "name": "License Grant",
+      "category": "ip",
+      "risk_weight": 7,
+      "required": false,
+      "description": "License granted by one party to the other",
+      "prompt": "Does this contract grant a license to use intellectual property, software, technology, or other licensed materials? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "confidentiality",
+      "name": "Confidentiality / NDA",
+      "category": "ip",
+      "risk_weight": 8,
+      "required": true,
+      "description": "Obligations to keep information confidential",
+      "prompt": "Does this contract contain confidentiality obligations requiring either party to keep information secret or not disclose it to third parties? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "data_protection",
+      "name": "Data Protection / Privacy",
+      "category": "ip",
+      "risk_weight": 8,
+      "required": false,
+      "description": "Data protection, GDPR, or privacy obligations",
+      "prompt": "Does this contract contain data protection or privacy obligations (GDPR, CCPA, data processing terms, personal data handling)? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "third_party_rights",
+      "name": "Third Party Rights",
+      "category": "ip",
+      "risk_weight": 4,
+      "required": false,
+      "description": "Rights or obligations involving third parties",
+      "prompt": "Does this contract grant rights to or impose obligations on third parties, or explicitly exclude third party rights? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "termination_for_cause",
+      "name": "Termination for Cause",
+      "category": "termination",
+      "risk_weight": 7,
+      "required": true,
+      "description": "Right to terminate the contract for breach or cause",
+      "prompt": "Does this contract allow either party to terminate it for cause, breach, or specific triggering events? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "termination_for_convenience",
+      "name": "Termination for Convenience",
+      "category": "termination",
+      "risk_weight": 6,
+      "required": false,
+      "description": "Right to terminate without cause",
+      "prompt": "Does this contract allow either party to terminate it for convenience (without cause), typically with notice? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "auto_renewal",
+      "name": "Auto-Renewal",
+      "category": "termination",
+      "risk_weight": 7,
+      "required": false,
+      "description": "Contract automatically renews unless notice given",
+      "prompt": "Does this contract automatically renew at the end of its term unless a party provides notice of non-renewal? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "notice_period",
+      "name": "Notice Period",
+      "category": "termination",
+      "risk_weight": 5,
+      "required": true,
+      "description": "Required notice period for termination or other actions",
+      "prompt": "Does this contract specify notice periods required for termination, non-renewal, or other significant actions? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "effects_of_termination",
+      "name": "Effects of Termination",
+      "category": "termination",
+      "risk_weight": 5,
+      "required": false,
+      "description": "What happens to rights and obligations after termination",
+      "prompt": "Does this contract specify what happens after termination — which clauses survive, what obligations continue, or what must be returned? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "payment_terms",
+      "name": "Payment Terms",
+      "category": "commercial",
+      "risk_weight": 7,
+      "required": true,
+      "description": "Payment amounts, timing, and conditions",
+      "prompt": "Does this contract specify payment terms including amounts, due dates, payment schedule, or invoicing requirements? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "price_adjustments",
+      "name": "Price Adjustments",
+      "category": "commercial",
+      "risk_weight": 5,
+      "required": false,
+      "description": "Provisions for changing prices during the contract term",
+      "prompt": "Does this contract contain provisions for price changes, fee adjustments, or indexation during the contract term? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "audit_rights",
+      "name": "Audit Rights",
+      "category": "compliance",
+      "risk_weight": 6,
+      "required": false,
+      "description": "Right to audit the other party's records or compliance",
+      "prompt": "Does this contract grant either party the right to audit the other's records, systems, or compliance with the contract? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "reporting_obligations",
+      "name": "Reporting Obligations",
+      "category": "compliance",
+      "risk_weight": 4,
+      "required": false,
+      "description": "Requirements to provide reports or information",
+      "prompt": "Does this contract require either party to provide regular reports, notifications, or information to the other? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "non_compete",
+      "name": "Non-Compete",
+      "category": "restrictions",
+      "risk_weight": 8,
+      "required": false,
+      "description": "Restriction on competing with the other party",
+      "prompt": "Does this contract restrict either party from competing with the other, entering certain markets, or working with competitors? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "non_solicitation",
+      "name": "Non-Solicitation",
+      "category": "restrictions",
+      "risk_weight": 6,
+      "required": false,
+      "description": "Restriction on soliciting employees or customers",
+      "prompt": "Does this contract restrict either party from soliciting the other's employees, customers, or business relationships? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "exclusivity",
+      "name": "Exclusivity",
+      "category": "restrictions",
+      "risk_weight": 7,
+      "required": false,
+      "description": "Exclusive dealing obligations",
+      "prompt": "Does this contract grant exclusivity to either party — preventing them from working with competitors or requiring them to deal exclusively with the other party? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "assignment",
+      "name": "Assignment",
+      "category": "restrictions",
+      "risk_weight": 6,
+      "required": true,
+      "description": "Rules about assigning the contract to a third party",
+      "prompt": "Does this contract address whether and how either party can assign their rights or obligations to a third party? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "change_of_control",
+      "name": "Change of Control",
+      "category": "restrictions",
+      "risk_weight": 7,
+      "required": false,
+      "description": "Rights triggered by a change of ownership or control",
+      "prompt": "Does this contract address what happens if either party undergoes a change of control, merger, or acquisition? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "force_majeure",
+      "name": "Force Majeure",
+      "category": "compliance",
+      "risk_weight": 5,
+      "required": false,
+      "description": "Relief from obligations due to extraordinary events",
+      "prompt": "Does this contract contain a force majeure clause excusing performance due to extraordinary events beyond a party's control? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "entire_agreement",
+      "name": "Entire Agreement / Merger Clause",
+      "category": "basics",
+      "risk_weight": 3,
+      "required": false,
+      "description": "Statement that the contract is the entire agreement",
+      "prompt": "Does this contract contain an entire agreement or merger clause stating it supersedes all prior agreements and understandings? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "amendments",
+      "name": "Amendments",
+      "category": "basics",
+      "risk_weight": 4,
+      "required": false,
+      "description": "How the contract can be modified",
+      "prompt": "Does this contract specify how it can be amended or modified (e.g. requires written agreement signed by both parties)? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "severability",
+      "name": "Severability",
+      "category": "basics",
+      "risk_weight": 2,
+      "required": false,
+      "description": "Invalid provisions do not invalidate the whole contract",
+      "prompt": "Does this contract contain a severability clause stating that if one provision is invalid, the rest of the contract remains in force? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "waiver",
+      "name": "Waiver",
+      "category": "basics",
+      "risk_weight": 2,
+      "required": false,
+      "description": "Failure to enforce does not constitute waiver of rights",
+      "prompt": "Does this contract contain a waiver clause stating that failure to enforce a right does not constitute a permanent waiver of that right? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "counterparts",
+      "name": "Counterparts / Electronic Signatures",
+      "category": "basics",
+      "risk_weight": 1,
+      "required": false,
+      "description": "Contract can be signed in counterparts or electronically",
+      "prompt": "Does this contract allow execution in counterparts or by electronic signature? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "sla_performance",
+      "name": "Service Levels / SLA",
+      "category": "commercial",
+      "risk_weight": 7,
+      "required": false,
+      "description": "Service level commitments and performance standards",
+      "prompt": "Does this contract specify service level agreements, uptime commitments, performance standards, or response time requirements? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "step_in_rights",
+      "name": "Step-In Rights",
+      "category": "commercial",
+      "risk_weight": 5,
+      "required": false,
+      "description": "Right to step in and perform obligations if the other party fails",
+      "prompt": "Does this contract grant either party step-in rights — the ability to take over performance of obligations if the other party fails to perform? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "liquidated_damages",
+      "name": "Liquidated Damages",
+      "category": "liability",
+      "risk_weight": 7,
+      "required": false,
+      "description": "Pre-agreed damages for specific breaches",
+      "prompt": "Does this contract specify liquidated damages — pre-agreed amounts payable for specific types of breach or failure? Answer YES or NO, then in one sentence explain what you found or did not find."
+    },
+    {
+      "id": "most_favoured_nation",
+      "name": "Most Favoured Nation (MFN)",
+      "category": "commercial",
+      "risk_weight": 6,
+      "required": false,
+      "description": "Guarantee of best pricing or terms offered to any customer",
+      "prompt": "Does this contract contain a most favoured nation clause guaranteeing that one party receives terms no less favourable than those offered to any other party? Answer YES or NO, then in one sentence explain what you found or did not find."
+    }
+  ],
+  "risk_scoring": {
+    "method": "weighted_missing",
+    "description": "Risk score = sum of risk_weight for all required clauses that are MISSING, normalised to 0-100",
+    "max_score": 100,
+    "thresholds": {
+      "low":    { "min": 0,  "max": 30, "label": "Low Risk" },
+      "medium": { "min": 30, "max": 60, "label": "Medium Risk" },
+      "high":   { "min": 60, "max": 80, "label": "High Risk" },
+      "critical":{ "min": 80,"max": 100,"label": "Critical Risk" }
+    }
+  }
+}

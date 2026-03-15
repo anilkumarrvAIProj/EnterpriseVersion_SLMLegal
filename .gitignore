@@ -1,0 +1,43 @@
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Uploads (never commit contracts)
+uploads/
+
+# Model weights
+*.bin
+*.safetensors
+*.gguf
+models/phi*/
+models/qwen*/
+lora-adapters/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Alembic — keep versions, ignore pyc
+alembic/versions/__pycache__/
